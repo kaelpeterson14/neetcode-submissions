@@ -1,15 +1,14 @@
-#include <vector>
-using namespace std;
-
 class Solution {
 public:
     vector<int> getConcatenation(vector<int>& nums) {
-        int length = nums.size();
-        vector<int> ans;
-        for(int i = 0; i < length*2; i++)
-        {
-            ans.push_back(nums[i%length]);
+        // first iteration
+        vector<int> ans (nums.size()*2);
+        for(int i = 0; i < nums.size(); i++){
+            ans[i] = nums[i];
+            ans[i+nums.size()] = nums[i];
         }
+        
         return ans;
+        
     }
 };
