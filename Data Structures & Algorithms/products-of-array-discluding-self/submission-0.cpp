@@ -1,31 +1,30 @@
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-        int n = nums.size();
-        vector<int> pref(n, 1);
-        vector<int> suff(n, 1);
-        vector<int> res(n, 1);
+        // Okay I barely remember this problem, I know it uses prefix and suffix some how
 
-        int currPref = 1;
-        for (int i = 0; i < n; i++) {
-            pref[i] = currPref;
-            currPref *= nums[i]; 
+        vector<int> answer (nums.size());
+        vector<int> prefix (nums.size());
+        prefix[0] = 1;
+        for(int i = 1; i < nums.size(); i++){
+            prefix[i] = nums[i-1]*prefix[i-1];
         }
 
-        // 2. Pass Right-to-Left: Fill suffix array
-        // Store running product BEFORE updating it with nums[i]
-        int currSuff = 1;
-        for (int i = n - 1; i >= 0; i--) {
-            suff[i] = currSuff;
-            currSuff *= nums[i];
-        }
+        // Suffix
 
-        for(int i = 0; i < n; i++){
-            res[i] = pref[i]*suff[i];
-        }
 
-        return res;
+        vector<int> suffix (nums.size());
+        suffix[nums.size()-1] = 1;
+        for(int i = nums.size()-2; i >=0; i--){
+            suffix[i] = nums[i+1]*suffix[i+1];
+        }
+        for (int i = 0; i < nums.size(); i++) {
+            answer[i] = prefix[i] * suffix[i];
+        }
+        return answer;
+
+
+
 
     }
-
 };
