@@ -1,38 +1,34 @@
 class Solution {
 public:
     int evalRPN(vector<string>& tokens) {
-        stack<int> stck; 
+        int res;
+        stack<int> s;
         for(int i = 0; i < tokens.size(); i++){
-            if(tokens[i] == "+"){
-                int x = stck.top();
-                stck.pop();
-                int y = stck.top();
-                stck.pop();
-                stck.push(y + x);
-            } else if (tokens[i] == "-"){
-                int x = stck.top();
-                stck.pop();
-                int y = stck.top();
-                stck.pop();
-                stck.push(y - x);
-            } else if(tokens[i] == "*"){
-                int x = stck.top();
-                stck.pop();
-                int y = stck.top();
-                stck.pop();
-                stck.push(y * x);
-            } else if(tokens[i] == "/"){
-                int x = stck.top();
-                stck.pop();
-                int y = stck.top();
-                stck.pop();
-                stck.push(y / x);
-                
-            } else{
-                stck.push(stoi(tokens[i]));
-            }
-        }
+            string token = tokens[i];
+            if(token == "+" || token == "-" || token == "/" || token == "*"){
 
-        return(stck.top());
+                int num1 = s.top();
+                s.pop();
+                int num2 = s.top();
+                s.pop();
+                if (token == "+") {
+                    res = num2 + num1;
+                } else if (token == "-") {
+                   res = num2 - num1;
+                } else if (token == "*") {
+                    res = num2 * num1;
+                } else if (token == "/") {
+                    res = num2 / num1;
+                }
+                s.push(res);
+
+            } else{
+                s.push(stoi(token));
+            }
+
+        }
+        return s.top();
     }
+
+    
 };
